@@ -6,8 +6,11 @@ import userRouter from './routes/userRoutes.js'
 dotenv.config();
 
 const app = express();
-app.use(express.json());
 dbConnect();
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
 
 app.get('/', (req, res)=>{
     res.send("Hello World")
